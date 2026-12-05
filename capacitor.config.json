@@ -1,7 +1,7 @@
 {
   "appId": "com.keshavbindal.changebeauty",
   "appName": "CHANGE THE BEAUTY",
-  "webDir": ".",
+  "webDir": "www",
   "bundledWebRuntime": false,
   "server": {
     "androidScheme": "https"
