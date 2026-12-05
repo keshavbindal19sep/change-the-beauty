@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'character.svg'
       - 'css/**'
       - 'js/**'
       - 'manifest.json'
@@ -34,7 +35,7 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p www/css www/js
-          cp index.html manifest.json service-worker.js icon.svg ctb-icon-192.png ctb-icon-512.png www/
+          cp index.html manifest.json service-worker.js icon.svg character.svg ctb-icon-192.png ctb-icon-512.png www/
           cp css/style.css www/css/
           cp js/app.js www/js/
           test -f www/index.html
