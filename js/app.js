@@ -29,9 +29,16 @@ function paint(){
  "Rose Brown":["M132 147Q90 230 120 330Q140 380 168 358Q138 280 153 207Z","M287 139Q330 211 300 330Q280 380 252 358Q282 273 267 204Z"]
  };
  const shapes=hairShapes[hi];if(shapes){left?.setAttribute("d",shapes[0]);right?.setAttribute("d",shapes[1])}
- if(hi.includes("Bob")){node("hairLeft")?.setAttribute("d","M132 147Q95 218 126 280Q142 310 160 314Q140 250 153 207Z");node("hairRight")?.setAttribute("d","M287 139Q330 211 294 280Q284 310 265 314Q282 250 267 204Z")}
- else {node("hairLeft")?.setAttribute("d","M132 147Q95 218 126 311Q142 350 160 352Q140 279 153 207Z");node("hairRight")?.setAttribute("d","M287 139Q330 211 294 312Q284 347 265 356Q282 273 267 204Z")}
- const dress=state.outfits?.[1]||"#702b49";setFill("dressShape",dress);setFill("dressBodice",state.outfits?.[0]==="Cloud White"?"#eadde8":dress);setFill("dressDecor",dress);
+ if(!shapes){node("hairLeft")?.setAttribute("d","M132 147Q95 218 126 311Q142 350 160 352Q140 279 153 207Z");node("hairRight")?.setAttribute("d","M287 139Q330 211 294 312Q284 347 265 356Q282 273 267 204Z")}
+ const dress=state.outfits?.[1]||"#702b49";setFill("dressShape",dress);
+ const dressCuts={
+ "Sky Princess":"M130 342Q151 315 177 315H243Q273 316 291 344L365 500Q210 535 55 500Z",
+ "Wine Glam":"M130 342Q151 315 177 315H243Q273 316 291 344L320 500Q210 540 100 500Z",
+ "Cloud White":"M130 342Q151 315 177 315H243Q273 316 291 344L350 500Q210 525 70 500Z",
+ "Lilac Dream":"M130 342Q151 315 177 315H243Q273 316 291 344L385 500Q210 550 35 500Z",
+ "Rose Party":"M130 342Q151 315 177 315H243Q273 316 291 344L330 500Q210 520 90 500Z",
+ "Mint Chic":"M130 342Q151 315 177 315H243Q273 316 291 344L300 500Q210 520 120 500Z"
+ };node("dressShape")?.setAttribute("d",dressCuts[state.outfits?.[0]]||dressCuts["Wine Glam"]);setFill("dressBodice",state.outfits?.[0]==="Cloud White"?"#eadde8":dress);setFill("dressDecor",dress);
  const lip=state.lipstick?.[1]||"#c83f68";setFill("lips",lip);
  const blush=state.blush?.[1]||"#ed8f9d";setFill("blushL",blush);setFill("blushR",blush);
  const nail=state.nails?.[1]||"#e69ab9";node("nailsLayer")?.querySelectorAll("rect").forEach(el=>el.setAttribute("fill",nail));
