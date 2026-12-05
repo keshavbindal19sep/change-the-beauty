@@ -28,6 +28,13 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Prepare web assets
+        run: |
+          mkdir -p www/css www/js
+          cp index.html manifest.json service-worker.js icon.svg www/
+          cp css/style.css www/css/
+          cp js/app.js www/js/
+
       - name: Add Android platform
         run: npx cap add android
 
