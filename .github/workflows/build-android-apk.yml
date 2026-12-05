@@ -28,15 +28,18 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Add Android platform
+        run: npx cap add android
+
       - name: Prepare web assets
         run: |
           mkdir -p www/css www/js
           cp index.html manifest.json service-worker.js icon.svg ctb-icon-192.png ctb-icon-512.png www/
           cp css/style.css www/css/
           cp js/app.js www/js/
-
-      - name: Add Android platform
-        run: npx cap add android
+          test -f www/index.html
+          echo "Web assets prepared:"
+          find www -maxdepth 2 -type f
 
       - name: Sync web app
         run: npx cap sync android
