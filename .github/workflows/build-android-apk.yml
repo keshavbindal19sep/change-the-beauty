@@ -31,7 +31,7 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p www/css www/js
-          cp index.html manifest.json service-worker.js icon.svg www/
+          cp index.html manifest.json service-worker.js icon.svg ctb-icon-192.png ctb-icon-512.png www/
           cp css/style.css www/css/
           cp js/app.js www/js/
 
@@ -40,6 +40,23 @@ jobs:
 
       - name: Sync web app
         run: npx cap sync android
+
+      - name: Apply custom Android app icon
+        run: |
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          from PIL import Image
+          import os
+          source = Image.open('ctb-icon-512.png').convert('RGBA')
+          sizes = {'mdpi':48,'hdpi':72,'xhdpi':96,'xxhdpi':144,'xxxhdpi':192}
+          base='android/app/src/main/res'
+          for density,size in sizes.items():
+              folder=os.path.join(base,'mipmap-'+density)
+              os.makedirs(folder,exist_ok=True)
+              icon=source.resize((size,size),Image.Resampling.LANCZOS)
+              icon.save(os.path.join(folder,'ic_launcher.png'))
+              icon.save(os.path.join(folder,'ic_launcher_round.png'))
+          PY
 
       - name: Setup Java
         uses: actions/setup-java@v4
