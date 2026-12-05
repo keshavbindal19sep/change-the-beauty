@@ -1,6 +1,8 @@
 const $=s=>document.querySelector(s);
 const categories={
- makeup:[["Rose Lip","#c75a83"],["Berry Lip","#7d294d"],["Peach Glow","#e99a83"],["Soft Blush","#e8a0ad"],["Lavender Eyes","#9270b0"],["Golden Glow","#d6ae69"]],
+ lipstick:[["Rose Lip","#c75a83"],["Berry Lip","#7d294d"],["Peach Lip","#e99a83"],["Classic Red","#b83250"],["Plum Gloss","#873b70"],["Coral Shine","#ef806f"]],
+ blush:[["Soft Rose","#e8a0ad"],["Peach Blush","#edaa85"],["Berry Blush","#d8799a"],["Warm Coral","#e98c78"],["Lilac Tint","#b69acb"],["Natural Glow","#dca18e"]],
+ eyeshadow:[["Lavender Eyes","#9270b0"],["Golden Glow","#d6ae69"],["Rose Shimmer","#c77c9b"],["Sky Mist","#77b9dc"],["Berry Smoke","#80506d"],["Soft Bronze","#a87956"]],
  hair:[["Long Chocolate","#4b2c35"],["Honey Blonde","#c79a50"],["Wine Waves","#762e4d"],["Midnight Bob","#25243b"],["Chestnut Bun","#86533c"],["Rose Brown","#a76a79"]],
  outfits:[["Sky Princess","#8ecff0"],["Wine Glam","#702b49"],["Cloud White","#fff7fb"],["Lilac Dream","#b5a0d7"],["Rose Party","#e69ab9"],["Mint Chic","#9bcdbd"]],
  nails:[["Sky Blue","#8ecff0"],["Wine Red","#702b49"],["Pearl","#fff7fb"],["Lilac","#b5a0d7"],["Rose","#e69ab9"],["Mint","#9bcdbd"]],
@@ -30,10 +32,28 @@ function paint(){
  if(hi.includes("Bob")){node("hairLeft")?.setAttribute("d","M132 147Q95 218 126 280Q142 310 160 314Q140 250 153 207Z");node("hairRight")?.setAttribute("d","M287 139Q330 211 294 280Q284 310 265 314Q282 250 267 204Z")}
  else {node("hairLeft")?.setAttribute("d","M132 147Q95 218 126 311Q142 350 160 352Q140 279 153 207Z");node("hairRight")?.setAttribute("d","M287 139Q330 211 294 312Q284 347 265 356Q282 273 267 204Z")}
  const dress=state.outfits?.[1]||"#702b49";setFill("dressShape",dress);setFill("dressBodice",state.outfits?.[0]==="Cloud White"?"#eadde8":dress);setFill("dressDecor",dress);
- const lip=state.makeup?.[1]||"#c83f68";setFill("lips",lip);const blush=state.makeup?.[0]==="Soft Blush"?"#e8799d":"#ed8f9d";setFill("blushL",blush);setFill("blushR",blush);
+ const lip=state.lipstick?.[1]||"#c83f68";setFill("lips",lip);
+ const blush=state.blush?.[1]||"#ed8f9d";setFill("blushL",blush);setFill("blushR",blush);
  const nail=state.nails?.[1]||"#e69ab9";node("nailsLayer")?.querySelectorAll("rect").forEach(el=>el.setAttribute("fill",nail));
- const eye=state.makeup?.[0]==="Lavender Eyes"?"#9270b0":state.makeup?.[0]==="Golden Glow"?"#d6ae69":"#b58acb";setFill("shadowL",eye);setFill("shadowR",eye);
+ const eye=state.eyeshadow?.[1]||"#b58acb";setFill("shadowL",eye);setFill("shadowR",eye);
+ const outfitName=state.outfits?.[0]||"Wine Glam";
+ ["dressBow","dressRuffles","dressGlitter","dressCape","dressBelt","dressSleeves"].forEach(id=>setDisplay(id,false));
+ if(outfitName==="Sky Princess")setDisplay("dressBow",true);
+ if(outfitName==="Wine Glam")setDisplay("dressGlitter",true);
+ if(outfitName==="Cloud White")setDisplay("dressCape",true);
+ if(outfitName==="Lilac Dream")setDisplay("dressRuffles",true);
+ if(outfitName==="Rose Party")setDisplay("dressSleeves",true);
+ if(outfitName==="Mint Chic")setDisplay("dressBelt",true);
+ ["nailDots","nailStars","nailFrench"].forEach(id=>setDisplay(id,false));
+ const nailStyle=state.nails?.[0]||"";
+ if(nailStyle==="Pearl"||nailStyle==="Mint")setDisplay("nailDots",true);
+ if(nailStyle==="Lilac"||nailStyle==="Rose")setDisplay("nailStars",true);
+ if(nailStyle==="Wine Red"||nailStyle==="Sky Blue")setDisplay("nailFrench",true);
+
  const gem=state.extras?.[1]||"#d7a63b";["crownLayer","earringsLayer","necklaceLayer"].forEach(id=>{const g=node(id);g?.querySelectorAll("path,circle").forEach(el=>{if(id==="crownLayer"||el.getAttribute("stroke")==="#d7a63b"||el.getAttribute("stroke")==="#e7bd60")el.setAttribute("fill",gem)})});
+ const extraName=state.extras?.[0]||"";
+ setDisplay("extraPearls",extraName==="Pearl Set");setDisplay("extraStars",extraName==="Silver Star");
+ setDisplay("extraHearts",extraName==="Pink Hearts");setDisplay("extraGemDrop",extraName==="Wine Gems"||extraName==="Sky Gems");
 }
 function updateLook(){const chosen=keys.filter(k=>state[k]).map(k=>state[k][0]);$("#look").textContent=chosen.length?chosen.join(" • "):"New Look";$("#look").title=chosen.join(", ")}
 function save(){try{localStorage.setItem("ctb-look-state",JSON.stringify(state))}catch(e){toast("Save unavailable")}}
