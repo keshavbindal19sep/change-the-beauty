@@ -21,8 +21,9 @@ function paint(){
  if(hi.includes("Bob")){node("hairLeft")?.setAttribute("d","M132 147Q95 218 126 280Q142 310 160 314Q140 250 153 207Z");node("hairRight")?.setAttribute("d","M287 139Q330 211 294 280Q284 310 265 314Q282 250 267 204Z")}
  else {node("hairLeft")?.setAttribute("d","M132 147Q95 218 126 311Q142 350 160 352Q140 279 153 207Z");node("hairRight")?.setAttribute("d","M287 139Q330 211 294 312Q284 347 265 356Q282 273 267 204Z")}
  const dress=state.outfits?.[1]||"#702b49";setFill("dressShape",dress);setFill("dressBodice",state.outfits?.[0]==="Cloud White"?"#eadde8":dress);setFill("dressDecor",dress);
- const lip=state.makeup?.[1]||"#c83f68";setFill("lips",lip);setFill("blushL",state.makeup?.[0]==="Soft Blush"?"#e8799d":"#ed8f9d");setFill("blushR",state.makeup?.[0]==="Soft Blush"?"#e8799d":"#ed8f9d");
- const nail=state.nails?.[1]||"#e69ab9";setFill("nailsLayer",nail);
+ const lip=state.makeup?.[1]||"#c83f68";setFill("lips",lip);const blush=state.makeup?.[0]==="Soft Blush"?"#e8799d":"#ed8f9d";setFill("blushL",blush);setFill("blushR",blush);
+ const nail=state.nails?.[1]||"#e69ab9";node("nailsLayer")?.querySelectorAll("rect").forEach(el=>el.setAttribute("fill",nail));
+ const eye=state.makeup?.[0]==="Lavender Eyes"?"#9270b0":state.makeup?.[0]==="Golden Glow"?"#d6ae69":"#b58acb";setFill("shadowL",eye);setFill("shadowR",eye);
  const gem=state.extras?.[1]||"#d7a63b";["crownLayer","earringsLayer","necklaceLayer"].forEach(id=>{const g=node(id);g?.querySelectorAll("path,circle").forEach(el=>{if(id==="crownLayer"||el.getAttribute("stroke")==="#d7a63b"||el.getAttribute("stroke")==="#e7bd60")el.setAttribute("fill",gem)})});
 }
 function updateLook(){const chosen=keys.filter(k=>state[k]).map(k=>state[k][0]);$("#look").textContent=chosen.length?chosen.join(" • "):"New Look";$("#look").title=chosen.join(", ")}
