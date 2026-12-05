@@ -1,37 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" role="img" aria-label="Princess makeover avatar">
-<defs>
- <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4b2430"/><stop offset=".5" stop-color="#9a543e"/><stop offset="1" stop-color="#351a2a"/></linearGradient>
- <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0c9"/><stop offset="1" stop-color="#eaa98d"/></linearGradient>
- <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b315c"/><stop offset="1" stop-color="#501c3c"/></linearGradient>
-</defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" role="img" aria-label="Princess makeover avatar"><defs><linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0c9"/><stop offset="1" stop-color="#eaa98d"/></linearGradient><linearGradient id="hairPaint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4b2430"/><stop offset=".5" stop-color="#9a543e"/><stop offset="1" stop-color="#351a2a"/></linearGradient></defs>
 <ellipse cx="210" cy="528" rx="135" ry="18" fill="#702b49" opacity=".12"/>
-<g id="hairBack"><path d="M91 236Q50 96 142 44Q226 -12 303 56Q389 112 337 267L360 390Q318 438 286 367L119 393Q78 430 57 358Z" fill="url(#hair)"/></g>
-<g id="dressLayer">
- <path d="M130 342Q151 315 177 315H243Q273 316 291 344L344 500Q214 536 76 500Z" fill="url(#dress)" stroke="#702b49" stroke-width="5"/>
- <path d="M151 339Q174 366 210 367Q248 365 269 339L290 375Q210 414 128 375Z" fill="#e879a3"/>
- <path d="M173 330Q210 362 247 330" fill="none" stroke="#f8b5d0" stroke-width="8" stroke-linecap="round"/>
- <path d="M210 376L210 497" stroke="#f4a5c5" stroke-width="3" opacity=".55"/>
-</g>
-<path d="M181 277H240V347Q210 376 180 347Z" fill="url(#skin)"/>
-<ellipse cx="129" cy="220" rx="19" ry="29" fill="#e9ad91"/><ellipse cx="291" cy="220" rx="19" ry="29" fill="#e9ad91"/>
-<path d="M128 150Q133 77 210 75Q290 77 292 157L282 247Q271 307 210 322Q149 307 138 247Z" fill="url(#skin)"/>
-<g id="hairFront">
- <path d="M126 190Q93 89 174 55Q251 22 300 97Q322 140 292 205Q279 164 265 139Q220 167 157 142Q148 169 126 190Z" fill="url(#hair)"/>
- <path d="M132 147Q95 218 126 311Q142 350 160 352Q140 279 153 207Z" fill="url(#hair)"/>
- <path d="M287 139Q330 211 294 312Q284 347 265 356Q282 273 267 204Z" fill="url(#hair)"/>
-</g>
-<g id="makeupLayer">
- <path d="M157 190Q177 177 194 189M228 189Q249 176 266 190" fill="none" stroke="#512b32" stroke-width="7" stroke-linecap="round"/>
- <ellipse cx="177" cy="218" rx="17" ry="22" fill="#fff"/><ellipse cx="244" cy="218" rx="17" ry="22" fill="#fff"/>
- <ellipse cx="180" cy="220" rx="9" ry="14" fill="#4b302c"/><ellipse cx="241" cy="220" rx="9" ry="14" fill="#4b302c"/>
- <circle cx="183" cy="214" r="4" fill="#fff"/><circle cx="244" cy="214" r="4" fill="#fff"/>
- <path d="M158 200L147 190M260 199L271 190" stroke="#512b32" stroke-width="4" stroke-linecap="round"/>
- <path d="M210 221Q198 250 211 253" fill="none" stroke="#d18c7a" stroke-width="4" stroke-linecap="round"/>
- <path id="lips" d="M185 274Q210 295 236 273Q211 307 185 274Z" fill="#c83f68"/>
- <path d="M190 275Q210 282 231 275" fill="none" stroke="#fff1ed" stroke-width="4" stroke-linecap="round"/>
- <ellipse cx="151" cy="258" rx="17" ry="8" fill="#ed8f9d" opacity=".45"/><ellipse cx="268" cy="258" rx="17" ry="8" fill="#ed8f9d" opacity=".45"/>
-</g>
-<g id="crownLayer"><path d="M158 105L174 66L195 91L211 43L230 91L251 66L265 106Z" fill="#d7a63b" stroke="#fff0a6" stroke-width="5"/><circle cx="211" cy="50" r="9" fill="#8ecff0" stroke="#fff" stroke-width="3"/><circle cx="174" cy="72" r="7" fill="#8ecff0"/><circle cx="250" cy="72" r="7" fill="#8ecff0"/></g>
-<g id="earringsLayer"><path d="M128 246L128 272M292 246L292 272" stroke="#d7a63b" stroke-width="4"/><path d="M119 272Q128 291 137 272Q128 253 119 272M283 272Q292 291 301 272Q292 253 283 272" fill="#8ecff0" stroke="#d7a63b" stroke-width="3"/></g>
-<g id="necklaceLayer"><path d="M167 337Q210 379 253 337" fill="none" stroke="#e7bd60" stroke-width="5"/><path d="M210 365L220 378L210 392L200 378Z" fill="#8ecff0" stroke="#fff" stroke-width="2"/></g>
-</svg>
+<g id="hairBack"><path id="hairBackShape" d="M91 236Q50 96 142 44Q226 -12 303 56Q389 112 337 267L360 390Q318 438 286 367L119 393Q78 430 57 358Z" fill="url(#hairPaint)"/></g>
+<g id="dressLayer"><path id="dressShape" d="M130 342Q151 315 177 315H243Q273 316 291 344L344 500Q214 536 76 500Z" fill="#702b49" stroke="#4b1c35" stroke-width="5"/><path id="dressBodice" d="M151 339Q174 366 210 367Q248 365 269 339L290 375Q210 414 128 375Z" fill="#e879a3"/><path id="dressTrim" d="M173 330Q210 362 247 330" fill="none" stroke="#f8b5d0" stroke-width="8" stroke-linecap="round"/><path d="M210 376L210 497" stroke="#f4a5c5" stroke-width="3" opacity=".55"/><g id="dressDecor"><circle cx="210" cy="427" r="10" fill="#f8d98a"/><circle cx="210" cy="458" r="7" fill="#f8d98a"/></g></g>
+<path d="M181 277H240V347Q210 376 180 347Z" fill="url(#skin)"/><ellipse cx="129" cy="220" rx="19" ry="29" fill="#e9ad91"/><ellipse cx="291" cy="220" rx="19" ry="29" fill="#e9ad91"/><path d="M128 150Q133 77 210 75Q290 77 292 157L282 247Q271 307 210 322Q149 307 138 247Z" fill="url(#skin)"/>
+<g id="hairFront"><path id="hairCap" d="M126 190Q93 89 174 55Q251 22 300 97Q322 140 292 205Q279 164 265 139Q220 167 157 142Q148 169 126 190Z" fill="url(#hairPaint)"/><path id="hairLeft" d="M132 147Q95 218 126 311Q142 350 160 352Q140 279 153 207Z" fill="url(#hairPaint)"/><path id="hairRight" d="M287 139Q330 211 294 312Q284 347 265 356Q282 273 267 204Z" fill="url(#hairPaint)"/><g id="hairBun" style="display:none"><circle cx="210" cy="58" r="39" fill="#8b4a43"/><path d="M179 54q31 -30 62 0" stroke="#d69b85" stroke-width="7" fill="none"/></g></g>
+<g id="makeupLayer"><path d="M157 190Q177 177 194 189M228 189Q249 176 266 190" fill="none" stroke="#512b32" stroke-width="7" stroke-linecap="round"/><ellipse cx="177" cy="218" rx="17" ry="22" fill="#fff"/><ellipse cx="244" cy="218" rx="17" ry="22" fill="#fff"/><ellipse cx="180" cy="220" rx="9" ry="14" fill="#4b302c"/><ellipse cx="241" cy="220" rx="9" ry="14" fill="#4b302c"/><circle cx="183" cy="214" r="4" fill="#fff"/><circle cx="244" cy="214" r="4" fill="#fff"/><path d="M158 200L147 190M260 199L271 190" stroke="#512b32" stroke-width="4" stroke-linecap="round"/><path d="M210 221Q198 250 211 253" fill="none" stroke="#d18c7a" stroke-width="4" stroke-linecap="round"/><path id="lips" d="M185 274Q210 295 236 273Q211 307 185 274Z" fill="#c83f68"/><path d="M190 275Q210 282 231 275" fill="none" stroke="#fff1ed" stroke-width="4" stroke-linecap="round"/><ellipse id="blushL" cx="151" cy="258" rx="17" ry="8" fill="#ed8f9d" opacity=".45"/><ellipse id="blushR" cx="268" cy="258" rx="17" ry="8" fill="#ed8f9d" opacity=".45"/></g>
+<g id="crownLayer"><path d="M158 105L174 66L195 91L211 43L230 91L251 66L265 106Z" fill="#d7a63b" stroke="#fff0a6" stroke-width="5"/><circle cx="211" cy="50" r="9" fill="#8ecff0" stroke="#fff" stroke-width="3"/><circle cx="174" cy="72" r="7" fill="#8ecff0"/><circle cx="250" cy="72" r="7" fill="#8ecff0"/></g><g id="earringsLayer"><path d="M128 246L128 272M292 246L292 272" stroke="#d7a63b" stroke-width="4"/><path d="M119 272Q128 291 137 272Q128 253 119 272M283 272Q292 291 301 272Q292 253 283 272" fill="#8ecff0" stroke="#d7a63b" stroke-width="3"/></g><g id="necklaceLayer"><path d="M167 337Q210 379 253 337" fill="none" stroke="#e7bd60" stroke-width="5"/><path d="M210 365L220 378L210 392L200 378Z" fill="#8ecff0" stroke="#fff" stroke-width="2"/></g><g id="nailsLayer"><path d="M105 443q-9 -5 -12 6l-2 15q8 8 15 0zM315 443q9 -5 12 6l2 15q-8 8 -15 0z" fill="#e69ab9" stroke="#fff" stroke-width="2"/></g></svg>
