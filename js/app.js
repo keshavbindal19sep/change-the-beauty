@@ -18,6 +18,15 @@ function paint(){
  if(!svgRoot)return;
  const hair=state.hair?.[1]||"#4b2c35";["hairBackShape","hairCap","hairLeft","hairRight"].forEach(id=>setFill(id,hair));
  const hi=state.hair?.[0]||"";setDisplay("hairBun",hi.includes("Bun"));
+ const left=node("hairLeft"),right=node("hairRight");
+ const hairShapes={
+ "Honey Blonde":["M132 147Q85 210 118 320Q139 365 166 365Q142 275 153 207Z","M287 139Q338 211 302 320Q281 365 254 365Q278 273 267 204Z"],
+ "Wine Waves":["M132 147Q78 202 118 294Q95 340 142 366Q125 292 164 207Z","M287 139Q344 202 302 294Q325 340 278 366Q295 292 256 207Z"],
+ "Midnight Bob":["M132 147Q95 218 126 280Q142 310 160 314Q140 250 153 207Z","M287 139Q330 211 294 280Q284 310 265 314Q282 250 267 204Z"],
+ "Chestnut Bun":["M132 147Q90 220 126 311Q142 350 160 352Q140 279 153 207Z","M287 139Q330 211 294 312Q284 347 265 356Q282 273 267 204Z"],
+ "Rose Brown":["M132 147Q90 230 120 330Q140 380 168 358Q138 280 153 207Z","M287 139Q330 211 300 330Q280 380 252 358Q282 273 267 204Z"]
+ };
+ const shapes=hairShapes[hi];if(shapes){left?.setAttribute("d",shapes[0]);right?.setAttribute("d",shapes[1])}
  if(hi.includes("Bob")){node("hairLeft")?.setAttribute("d","M132 147Q95 218 126 280Q142 310 160 314Q140 250 153 207Z");node("hairRight")?.setAttribute("d","M287 139Q330 211 294 280Q284 310 265 314Q282 250 267 204Z")}
  else {node("hairLeft")?.setAttribute("d","M132 147Q95 218 126 311Q142 350 160 352Q140 279 153 207Z");node("hairRight")?.setAttribute("d","M287 139Q330 211 294 312Q284 347 265 356Q282 273 267 204Z")}
  const dress=state.outfits?.[1]||"#702b49";setFill("dressShape",dress);setFill("dressBodice",state.outfits?.[0]==="Cloud White"?"#eadde8":dress);setFill("dressDecor",dress);
@@ -39,4 +48,5 @@ $("#sound").onclick=()=>{soundOn=!soundOn;$("#sound").textContent=soundOn?"🔊"
 $("#surprise").onclick=()=>{click();const tab=keys[Math.floor(Math.random()*keys.length)],item=categories[tab][Math.floor(Math.random()*categories[tab].length)];show(tab);apply(tab,item)};
 $("#reset").onclick=()=>{click();state=blank();paint();updateLook();save();renderOptions();toast("Look reset")};
 $("#save").onclick=()=>{click();save();toast("Look saved on this device")};
+$("#photo").onclick=()=>{click();try{const source=svgRoot.cloneNode(true);source.setAttribute("xmlns","http://www.w3.org/2000/svg");source.setAttribute("width","840");source.setAttribute("height","1120");const data=new XMLSerializer().serializeToString(source);const url=URL.createObjectURL(new Blob([data],{type:"image/svg+xml"}));const img=new Image();img.onload=()=>{const canvas=document.createElement("canvas");canvas.width=840;canvas.height=1120;const ctx=canvas.getContext("2d");ctx.fillStyle="#eaf8ff";ctx.fillRect(0,0,840,1120);ctx.drawImage(img,0,0,840,1120);URL.revokeObjectURL(url);canvas.toBlob(blob=>{if(!blob)return toast("Photo export failed");const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="change-the-beauty-look.png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast("Look photo saved")})};img.onerror=()=>{URL.revokeObjectURL(url);toast("Photo export failed")};img.src=url}catch(e){toast("Photo export unavailable")}};
 show("makeup");init();
